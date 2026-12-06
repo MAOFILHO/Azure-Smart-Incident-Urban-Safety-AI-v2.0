@@ -176,7 +176,7 @@ make install                     # Installs all dependencies + upgrades pip
 ```
 > **Note:** If `python3.12` is not available, use any Python 3.10+ interpreter to create the venv.
 
-<img width="923" height="912" alt="Screenshot 2026-06-18 at 5 45 24 PM" src="https://github.com/user-attachments/assets/d5e7223b-b4dd-4a8d-9ac2-a219c0d000b6" />
+<img src="docs/screenshots/01-install.png" alt="make install output" width="900" />
 
 
 ### 2. Provision Azure Resources
@@ -186,7 +186,7 @@ make provision
 ```
 Creates all Azure resources automatically and generates your `.env` file with real keys and endpoints. No portal visits needed.
 
-<img width="925" height="909" alt="Screenshot 2026-06-18 at 5 45 50 PM" src="https://github.com/user-attachments/assets/08c7694e-a80c-45ec-a3b8-9d193f7bd7e2" />
+<img src="docs/screenshots/02-provision.png" alt="make provision output" width="900" />
 
 
 ### 3. Validate Environment
@@ -196,7 +196,7 @@ make smoke-test
 ```
 Runs 29 checks: Python version, packages, Azure CLI, `.env` config, data directories, API connectivity.
 
-<img width="924" height="772" alt="Screenshot 2026-06-18 at 5 46 48 PM" src="https://github.com/user-attachments/assets/e394b2e1-1c4e-474d-9deb-284b4e6967c4" />
+<img src="docs/screenshots/03-smoke-test.png" alt="make smoke-test output: 28 passed, 1 warning" width="900" />
 
 
 ### 4. Run the Data Pipeline
@@ -206,11 +206,8 @@ make pipeline
 ```
 Extracts text from 50 PDFs, captions 130 images with GPT-4o Vision, parses 6 SOPs, generates embeddings, and uploads 186 documents to Azure AI Search. Takes ~15 minutes (image captioning is the bottleneck).
 
-<img width="926" height="909" alt="Screenshot 2026-06-18 at 5 47 09 PM" src="https://github.com/user-attachments/assets/3189e156-aef3-4d92-9d95-8f1c3f6950d7" />
+<img src="docs/screenshots/04-pipeline.png" alt="make pipeline output: 186 documents indexed" width="900" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="919" height="904" alt="Screenshot 2026-06-18 at 5 47 42 PM" src="https://github.com/user-attachments/assets/fae80fd9-9318-4c41-8e16-1e3f4b474a25" />
 
 
 ### 5. Launch the Web App
@@ -218,15 +215,11 @@ Extracts text from 50 PDFs, captions 130 images with GPT-4o Vision, parses 6 SOP
 ```bash
 make run
 ```
-<img width="924" height="208" alt="Screenshot 2026-06-18 at 5 48 21 PM" src="https://github.com/user-attachments/assets/d214157f-48e6-48b6-8850-9c88733d5cd6" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
+<img src="docs/screenshots/05-run.png" alt="make run output" width="900" />
 
 Open `http://localhost:8501` and log in with:
 
-<img width="1270" height="931" alt="Screenshot 2026-06-18 at 8 29 50 AM" src="https://github.com/user-attachments/assets/497cf683-6935-4d21-a3d3-ee7eed6903a1" />
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
+<img src="docs/screenshots/10-login.png" alt="Login page" width="900" />
 
 | Field | Value |
 |---|---|
@@ -271,6 +264,7 @@ Azure-Smart-Incident-Urban-Safety-AI-v2.0/
 ├── images/                            # 130 incident images (input)
 ├── sops/                              # 6 SOP text files (input)
 ├── data/                              # Generated JSON outputs (gitignored)
+├── docs/screenshots/                  # README screenshots (versioned in the repo)
 │
 └── src/
     ├── config.py                      # Centralized configuration from .env
@@ -305,7 +299,6 @@ Azure-Smart-Incident-Urban-Safety-AI-v2.0/
             └── contoso_logo.svg       # Contoso branding
 ```
 
-<img width="1425" height="789" alt="Screenshot 2026-06-18 at 7 39 55 PM" src="https://github.com/user-attachments/assets/7b6ef031-1676-41bd-949d-f01890c447d6" />
 
 
 
@@ -337,7 +330,7 @@ The assistant can supplement RAG answers with live web search results via SerpAP
 2. Add `SERP_API_KEY=your_key` to `.env`
 3. Toggle "Enable Web Search" in the Streamlit sidebar
 
-<img width="208" height="136" alt="Screenshot 2026-06-18 at 7 42 00 PM" src="https://github.com/user-attachments/assets/c277be65-76be-4eb1-8683-c3a75337dfa2" />
+<img src="docs/screenshots/09-web-search-toggle.png" alt="Web Search toggle in the sidebar" width="240" />
 
 
 
@@ -356,7 +349,7 @@ make smoke-test-quick
 
 The smoke test validates: Python version, all packages, Azure CLI login, `.env` configuration, input data directories, parsed data files, Azure OpenAI API connectivity, Azure AI Search index status, and Document Intelligence connectivity.
 
-<img width="924" height="772" alt="Screenshot 2026-06-18 at 5 46 48 PM" src="https://github.com/user-attachments/assets/a07ebedd-ad1e-46de-8924-f025a028918c" />
+<img src="docs/screenshots/03-smoke-test.png" alt="make smoke-test output: 28 passed, 1 warning" width="900" />
 
 
 
@@ -377,7 +370,10 @@ python -m src.provision --verify-cleanup
 make verify-cleanup
 ```
 
-<img width="925" height="697" alt="Screenshot 2026-06-18 at 3 14 20 PM" src="https://github.com/user-attachments/assets/976cd1d1-4807-4f6a-b5a9-707cbaf27f25" />
+<img src="docs/screenshots/30-clean-azure.png" alt="make clean-azure output" width="900" />
+
+<img src="docs/screenshots/31-verify-cleanup.png" alt="make verify-cleanup output: zero resource groups remaining" width="900" />
+
 
 
 
@@ -385,66 +381,72 @@ make verify-cleanup
 ## Observability
 
 
-<img width="1538" height="920" alt="Screenshot 2026-06-18 at 8 28 24 AM" src="https://github.com/user-attachments/assets/5d5467d7-01c0-49a3-84ae-4d747e55b70c" />
+<img src="docs/screenshots/20-appinsights-overview.png" alt="Application Insights overview" width="900" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1535" height="917" alt="Screenshot 2026-06-18 at 8 29 04 AM" src="https://github.com/user-attachments/assets/b4df3670-4706-4ab4-b6a3-6ef131438092" />
+<img src="docs/screenshots/21-appinsights-application-map.png" alt="Application Insights application map" width="900" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1531" height="914" alt="Screenshot 2026-06-18 at 3 11 42 PM" src="https://github.com/user-attachments/assets/75ab7daf-8c86-482d-b284-48355b1686c2" />
+<img src="docs/screenshots/22-appinsights-performance.png" alt="Application Insights performance: rag.query operations" width="900" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1530" height="963" alt="Screenshot 2026-06-18 at 3 06 45 PM" src="https://github.com/user-attachments/assets/7b10f7a2-e0a3-41f3-a17b-4dac95ad7fe2" />
+<img src="docs/screenshots/23-appinsights-transaction-search.png" alt="Application Insights transaction search" width="900" />
 
 
 
 
 ## Smart Incident Assistant for Urban Safety Web Application (screenshots)
 
-<img width="1270" height="931" alt="Screenshot 2026-06-18 at 8 29 50 AM" src="https://github.com/user-attachments/assets/380c141b-c5ec-4956-821c-1ff9192d1d03" />
+All screenshots are stored in [`docs/screenshots/`](docs/screenshots/).
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1535" height="963" alt="Screenshot 2026-06-18 at 8 34 36 AM" src="https://github.com/user-attachments/assets/a8dd67d0-f9fe-424a-bf22-30ebef1ecab9" />
+**Login page**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1534" height="959" alt="Screenshot 2026-06-18 at 8 34 59 AM" src="https://github.com/user-attachments/assets/bf843e72-edc8-46b7-b25a-7ecddb43e6ad" />
+<img src="docs/screenshots/10-login.png" alt="Login page" width="900" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1530" height="971" alt="Screenshot 2026-06-18 at 8 35 23 AM" src="https://github.com/user-attachments/assets/a63b3a1e-2201-4e2b-8f9f-2ced8c586322" />
+**Chat page after login**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1533" height="963" alt="Screenshot 2026-06-18 at 8 35 48 AM" src="https://github.com/user-attachments/assets/40c9d17d-e331-4412-9bd6-57513856dc65" />
+<img src="docs/screenshots/11-chat-home.png" alt="Chat page after login" width="900" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1535" height="925" alt="Screenshot 2026-06-18 at 8 36 34 AM" src="https://github.com/user-attachments/assets/430d5fcb-6f7f-47aa-a78a-0fc52a568e71" />
+**Answer: fire incidents in Zone A**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1536" height="928" alt="Screenshot 2026-06-18 at 8 37 31 AM" src="https://github.com/user-attachments/assets/a89ae24d-d9e3-4e59-b164-5a2dc4fe6e89" />
+<img src="docs/screenshots/12-chat-fire-zone-a.png" alt="Answer: fire incidents in Zone A" width="900" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1175" height="881" alt="Screenshot 2026-06-18 at 8 37 55 AM" src="https://github.com/user-attachments/assets/bd8b962d-b4cf-4665-be5f-1f423a75f849" />
+**Source cards for the Zone A answer**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1121" height="871" alt="Screenshot 2026-06-18 at 8 38 03 AM" src="https://github.com/user-attachments/assets/7d295591-5924-4b6a-9363-fdfce2068a6d" />
+<img src="docs/screenshots/12-chat-fire-zone-a-sources.png" alt="Source cards for the Zone A answer" width="900" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1532" height="964" alt="Screenshot 2026-06-18 at 8 39 15 AM" src="https://github.com/user-attachments/assets/7327c7d6-d240-461e-b1c1-7f2c177d2d69" />
+**Answer: SOP for fire response**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1184" height="886" alt="Screenshot 2026-06-18 at 8 39 53 AM" src="https://github.com/user-attachments/assets/16d64de1-a4f6-424f-abc1-132e67ba08f9" />
+<img src="docs/screenshots/13-chat-sop-fire.png" alt="Answer: SOP for fire response" width="900" />
+
+**SOP source cards**
+
+<img src="docs/screenshots/13-chat-sop-fire-sources.png" alt="SOP source cards" width="900" />
+
+**Answer: flooding incidents with photos**
+
+<img src="docs/screenshots/14-chat-flooding-photos.png" alt="Answer: flooding incidents with photos" width="900" />
+
+**Image sources shown inline**
+
+<img src="docs/screenshots/14-chat-flooding-photos-sources.png" alt="Image sources shown inline" width="900" />
+
+**Multi-turn follow-up answer**
+
+<img src="docs/screenshots/15-chat-followup.png" alt="Multi-turn follow-up answer" width="900" />
+
+**Follow-up source cards**
+
+<img src="docs/screenshots/15-chat-followup-sources.png" alt="Follow-up source cards" width="900" />
+
+**Profile page**
+
+<img src="docs/screenshots/16-profile.png" alt="Profile page" width="900" />
+
+**Settings page**
+
+<img src="docs/screenshots/17-settings.png" alt="Settings page" width="900" />
+
+**Settings: pipeline status and session telemetry**
+
+<img src="docs/screenshots/18-settings-telemetry.png" alt="Settings: pipeline status and session telemetry" width="900" />
 
 
 
